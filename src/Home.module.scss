@@ -59,11 +59,19 @@ h3 {
   font: 700 min(90px, 6.5vw)/1 $display;
   text-transform: uppercase;
 }
+html {
+  --nav-height: 118px;
+  scroll-padding-top: var(--nav-height);
+}
 header {
+  position: sticky;
+  top: 0;
+  z-index: 10;
+  background: $ink;
   display: flex;
   justify-content: space-between;
   align-items: center;
-  height: 118px;
+  height: var(--nav-height);
   padding: 0 min(70px, 5vw) 8px;
 }
 .logo,
@@ -456,12 +464,36 @@ header {
   div a:hover {
     color: white;
   }
-  > a {
-    font: 500 min(44px, 2.8vw)/50px $display;
+}
+
+.handle {
+  position: relative;
+  font: 500 min(44px, 2.8vw)/50px $display;
+  white-space: nowrap;
+}
+.prefix,
+.suffix {
+  position: absolute;
+  top: 0;
+  color: $sea;
+  @media (prefers-reduced-motion: no-preference) {
+    animation: revealAddress 300ms ease-out;
   }
-  span {
-    color: $sea;
+}
+.prefix {
+  right: 100%;
+  --clip: inset(0 0 0 100%);
+  &[data-linkedin='true'] {
+    font-size: min(44px, 1.85vw);
   }
+}
+.suffix {
+  left: 100%;
+  --clip: inset(0 100% 0 0);
+}
+@keyframes revealAddress {
+  from { clip-path: var(--clip); opacity: 0; }
+  to { clip-path: inset(0); opacity: 1; }
 }
 footer {
   padding: 42px min(109px, 7.5vw);
@@ -565,8 +597,10 @@ footer {
   }
 }
 @media (max-width: $mobile) {
+  html {
+    --nav-height: 86px;
+  }
   header {
-    height: 86px;
     padding: 0 5.5% 8px;
   }
   .logo {

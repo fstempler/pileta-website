@@ -58,13 +58,46 @@ try {
   }
   await page.locator('header a').last().click()
   await page.waitForTimeout(1800)
-  assert(Math.abs((await page.locator('#contacto').boundingBox()).y) < 2)
+  const nav = page.locator('header')
+  const navBox = await nav.boundingBox()
+  assert.equal(navBox.y, 0)
+  assert(Math.abs((await page.locator('#contacto').boundingBox()).y - navBox.height) < 2)
+  const fixed = page.locator('a > span').filter({ hasText: /^piletaestudio$/ })
+  for (const width of [1920, 1440, 741]) {
+    await page.setViewportSize({ width, height: 900 })
+    await fixed.evaluate(el => el.scrollIntoView({ block: 'center' }))
+    await page.waitForTimeout(350)
+    for (const [label, address] of [
+      ['Mail', 'hola@piletaestudio.com'],
+      ['Instagram', '@piletaestudio'],
+      ['LinkedIn', 'linkedin.com/company/piletaestudio'],
+    ]) {
+      await page.getByRole('link', { name: label, exact: true }).first().hover()
+      const box = await fixed.boundingBox()
+      assert(Math.abs(box.x + box.width / 2 - width / 2) < 1)
+      assert.equal(await fixed.locator('..').textContent(), address)
+      assert(await fixed.evaluate(el => Array.from(el.parentElement.children).every(child => {
+        const rect = child.getBoundingClientRect()
+        return rect.left >= 0 && rect.right <= innerWidth
+      })))
+    }
+    await page.mouse.move(0, 0)
+    assert.equal(await fixed.locator('..').textContent(), 'piletaestudio')
+    assert.equal((await nav.boundingBox()).y, 0)
+  }
   await page.getByRole('button', { name: 'Pausar galería' }).click()
   assert(
     await page.getByRole('button', { name: 'Reproducir galería' }).isVisible(),
   )
   await page.emulateMedia({ reducedMotion: 'reduce' })
   assert(await page.locator('button').isHidden())
+  await page.setViewportSize({ width: 390, height: 800 })
+  await nav.locator('a').last().click()
+  await page.waitForTimeout(150)
+  assert.equal((await nav.boundingBox()).y, 0)
+  assert(Math.abs((await page.locator('#contacto').boundingBox()).y - 86) < 2)
+  await nav.locator('a').first().click()
+  assert.equal(await page.evaluate(() => scrollY), 0)
   assert.deepEqual(errors, [])
 } finally {
   await browser.close()

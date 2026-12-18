@@ -12,9 +12,9 @@ gsap.registerPlugin(ScrollTrigger)
 const email = 'hola@piletaestudio.com'
 const contact = 'mailto:' + email
 const channels = [
-  ['Mail', contact],
-  ['Instagram', 'https://www.instagram.com/piletaestudio/'],
-  ['LinkedIn', 'https://www.linkedin.com/company/piletaestudio/'],
+  ['Mail', contact, 'hola@', '.com'],
+  ['Instagram', 'https://www.instagram.com/piletaestudio/', '@'],
+  ['LinkedIn', 'https://www.linkedin.com/company/piletaestudio/', 'linkedin.com/company/'],
 ]
 const services = [
   [
@@ -123,12 +123,6 @@ function Button({ href, children, variant = 'solid' }) {
 function Hero() {
   return (
     <>
-      <header id="inicio">
-        <Logo />
-        <Button href="#contacto" variant="nav">
-          Sumergite
-        </Button>
-      </header>
       <section className={s.hero}>
         <h1>
           Diseñamos
@@ -276,6 +270,7 @@ function Gallery() {
 
 function Contact() {
   const [active, setActive] = useState(null)
+  const [, , prefix, suffix] = channels[active] ?? []
   return (
     <>
       <section id="contacto" className={s.contact}>
@@ -314,10 +309,14 @@ function Contact() {
             </a>
           ))}
         </div>
-        <a href={channels[active ?? 0][1]}>
-          {active === 1 && <span>@</span>}
-          {active === 2 && <span>linkedin.com/company/</span>}
-          {active === 0 ? email : 'piletaestudio'}
+        <a className={s.handle} href={channels[active ?? 0][1]}>
+          {prefix && (
+            <span key={prefix} className={s.prefix} data-linkedin={active === 2}>
+              {prefix}
+            </span>
+          )}
+          <span>piletaestudio</span>
+          {suffix && <span className={s.suffix}>{suffix}</span>}
         </a>
       </div>
     </>
@@ -376,7 +375,13 @@ function Footer() {
 function App() {
   useMotion()
   return (
-    <>
+    <div id="inicio">
+      <header>
+        <Logo />
+        <Button href="#contacto" variant="nav">
+          Sumergite
+        </Button>
+      </header>
       <main>
         <Hero />
         <Services />
@@ -385,7 +390,7 @@ function App() {
         <Contact />
       </main>
       <Footer />
-    </>
+    </div>
   )
 }
 
