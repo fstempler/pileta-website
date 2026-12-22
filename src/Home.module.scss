@@ -191,18 +191,6 @@ header {
     margin-bottom: 12px;
   }
 }
-.brands {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  padding: 0 5.8%;
-  height: 132px;
-  background:
-    linear-gradient(#24242433, #24242433), url('/assets/texture.png'), $ink;
-  img {
-    height: 40px;
-  }
-}
 .inner,
 .process {
   width: min(86.11%, 1438px);
@@ -576,9 +564,6 @@ footer {
   .process ol {
     width: 50%;
   }
-  .brands img {
-    height: 3.3vw;
-  }
   .caption {
     gap: 2vw;
     h2 {
@@ -643,34 +628,6 @@ footer {
       font: 600 22px/24px $body;
       max-width: 320px;
       margin: 0 0 3px;
-    }
-  }
-  .brands {
-    background: #0c252b;
-    height: 321px;
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    padding: 20px 0 0;
-    li {
-      display: grid;
-      place-items: center;
-      height: 100%;
-      background: url('/assets/column.svg') bottom/100% 1px no-repeat;
-    }
-    li:nth-child(odd) {
-      position: relative;
-      &::after {
-        content: '';
-        width: 100px;
-        height: 1px;
-        position: absolute;
-        right: -50px;
-        transform: rotate(90deg);
-        background: url('/assets/row.svg');
-      }
-    }
-    img {
-      height: 40px;
     }
   }
   .services {

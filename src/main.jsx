@@ -122,37 +122,26 @@ function Button({ href, children, variant = 'solid' }) {
 
 function Hero() {
   return (
-    <>
-      <section className={s.hero}>
-        <h1>
-          Diseñamos
-          <br />
-          desde
-          <br />
-          la idea
-          <br />
-          hasta
-          <br />
-          el <span>objeto.</span>
-        </h1>
-        <div>
-          <p>Nos metemos donde la idea todavía no tiene forma.</p>
-          <Button href="#contacto">Hablemos de tu proyecto</Button>
-          <Button href="#proyectos" variant="outline">
-            Ver proyectos
-          </Button>
-        </div>
-      </section>
-      <ul className={s.brands} aria-label="Marcas">
-        {['Zapier', 'Spotify', 'Zoom', 'Slack', 'Amazon', 'Adobe'].map(
-          (name) => (
-            <li key={name}>
-              <img src={asset(name.toLowerCase())} alt={name} />
-            </li>
-          ),
-        )}
-      </ul>
-    </>
+    <section className={s.hero}>
+      <h1>
+        Diseñamos
+        <br />
+        desde
+        <br />
+        la idea
+        <br />
+        hasta
+        <br />
+        el <span>objeto.</span>
+      </h1>
+      <div>
+        <p>Nos metemos donde la idea todavía no tiene forma.</p>
+        <Button href="#contacto">Hablemos de tu proyecto</Button>
+        <Button href="#proyectos" variant="outline">
+          Ver proyectos
+        </Button>
+      </div>
+    </section>
   )
 }
 
